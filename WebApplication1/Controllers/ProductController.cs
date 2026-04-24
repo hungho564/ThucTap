@@ -35,30 +35,4 @@ public class ProductController : ControllerBase
         if (p == null) return NotFound();
         return Ok(p);
     }
-
-    [HttpPut("{id}")]
-    public IActionResult Update(int id, Product p)
-    {
-        var existing = _context.Products.Find(id);
-        if (existing == null) return NotFound();
-
-        existing.Name = p.Name;
-        existing.Price = p.Price;
-
-        _context.SaveChanges();
-        return Ok(existing);
-    }
-
-
-    [HttpDelete("{id}")]
-    public IActionResult Delete(int id)
-    {
-        var p = _context.Products.Find(id);
-        if (p == null) return NotFound();
-
-        _context.Products.Remove(p);
-        _context.SaveChanges();
-
-        return Ok();
-    }
 }
